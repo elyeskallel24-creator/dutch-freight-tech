@@ -3,120 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VRACHTFLOW // Dutch Freight & Warehouse Tech</title>
+  <title>VRACHTFLOW // High-ROI Automation for Dutch Freight &amp; Warehouses</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0e1626;
-      --surface-2: #152036;
-      --text: #f4f8ff;
-      --muted: #9eb0cc;
+      --bg: #050811;
+      --surface: #0c1322;
+      --surface-2: #121d33;
+      --surface-3: #192846;
+      --text: #f7faff;
+      --muted: #a6b7d4;
       --cyan: #00e5ff;
       --lime: #a3ff12;
       --amber: #ffb800;
-      --border: rgba(255, 255, 255, 0.12);
+      --coral: #ff4d6d;
+      --border: rgba(255, 255, 255, 0.13);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(0, 229, 255, 0.14), transparent 45%),
-                  radial-gradient(circle at 85% 15%, rgba(163, 255, 18, 0.11), transparent 40%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 229, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(163, 255, 18, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(255, 184, 0, 0.10), transparent 45%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 16px;
+      padding: 14px 14px 92px;
     }
-    .wrap { max-width: 980px; margin: 0 auto; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 0 24px;
+      position: sticky; top: 10px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 16px;
+      background: rgba(12, 19, 34, 0.85); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); margin-bottom: 18px;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: 0.04em; font-size: 1rem;
+      font-weight: 900; letter-spacing: 0.05em; font-size: 0.98rem;
     }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
-    .tag {
-      font-size: 0.78rem; font-weight: 700; color: var(--bg);
-      background: var(--lime); padding: 6px 12px; border-radius: 999px;
-      white-space: nowrap;
+    .brand img {
+      width: 30px; height: 30px; border-radius: 8px; object-fit: cover;
+      border: none;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-toggle {
+      display: inline-flex; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px; padding: 2px;
+    }
+    .lang-btn {
+      background: transparent; color: var(--muted); border: none;
+      font-size: 0.76rem; font-weight: 800; padding: 6px 9px;
+      border-radius: 8px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--cyan); color: #031017; }
+    .header-cta {
+      text-decoration: none; font-size: 0.82rem; font-weight: 800;
+      background: var(--lime); color: #061004;
+      padding: 8px 13px; border-radius: 10px; white-space: nowrap;
     }
     .hero {
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border); border-radius: 22px;
-      padding: 24px 20px; margin-bottom: 24px;
+      background: linear-gradient(150deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px 18px; margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .pill {
-      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em;
       color: var(--cyan); background: rgba(0, 229, 255, 0.12);
       border: 1px solid rgba(0, 229, 255, 0.35);
-      padding: 5px 11px; border-radius: 999px; margin-bottom: 14px;
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(1.7rem, 5vw, 2.7rem);
-      line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 12px;
+      font-size: clamp(1.85rem, 6vw, 3.1rem);
+      line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 14px;
     }
-    h1 span { color: var(--cyan); }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
     .hero p { color: var(--muted); font-size: 1rem; max-width: 62ch; margin-bottom: 20px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 46px; padding: 0 18px; border-radius: 12px;
-      font-weight: 700; font-size: 0.95rem; text-decoration: none;
-      border: 1px solid transparent; transition: transform 0.15s ease, opacity 0.15s ease;
+      min-height: 48px; padding: 0 18px; border-radius: 13px;
+      font-weight: 800; font-size: 0.95rem; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--cyan); color: #041018; }
-    .btn-secondary {
-      background: rgba(255, 184, 0, 0.12); color: var(--amber);
-      border-color: rgba(255, 184, 0, 0.4);
+    .btn-primary { background: var(--cyan); color: #031017; }
+    .btn-amber {
+      background: rgba(255, 184, 0, 0.14); color: var(--amber);
+      border-color: rgba(255, 184, 0, 0.45);
     }
-    .grid {
-      display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px;
+    .stats { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .stat {
+      background: rgba(5, 8, 17, 0.55); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px;
     }
-    @media (min-width: 680px) {
-      body { padding: 24px; }
-      .hero { padding: 36px 32px; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .stat-num { font-size: 1.35rem; font-weight: 900; color: var(--lime); }
+    .stat-lbl { font-size: 0.84rem; color: var(--muted); }
+    .section-head {
+      display: flex; flex-direction: column; gap: 6px;
+      margin: 26px 0 14px;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px;
+    .section-head span {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--amber);
+    }
+    .section-head h2 { font-size: clamp(1.35rem, 4vw, 1.9rem); letter-spacing: -0.02em; }
+    .scenario-box {
+      background: linear-gradient(155deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px 18px; margin-bottom: 10px;
+    }
+    .scenario-top {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .mode-switch {
+      display: inline-flex; width: 100%; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px;
+    }
+    .mode-btn {
+      flex: 1; min-height: 42px; border: none; border-radius: 10px;
+      background: transparent; color: var(--muted);
+      font-weight: 800; font-size: 0.86rem; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-btn.active-before {
+      background: rgba(255, 77, 109, 0.22); color: var(--coral);
+    }
+    .mode-btn.active-after {
+      background: rgba(163, 255, 18, 0.22); color: var(--lime);
+    }
+    .scene-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-tab {
+      background: rgba(5, 8, 17, 0.65); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .scene-tab.active {
+      border-color: var(--cyan); color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+    }
+    .scene-panel {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .badge {
+    .scene-badge {
       align-self: flex-start; font-size: 0.74rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.05em;
       padding: 4px 10px; border-radius: 8px;
     }
+    .scene-badge.before { background: rgba(255, 77, 109, 0.16); color: var(--coral); }
+    .scene-badge.after { background: rgba(163, 255, 18, 0.16); color: var(--lime); }
+    .scene-panel h3 { font-size: 1.12rem; }
+    .scene-panel p { color: var(--muted); font-size: 0.94rem; }
+    .scene-metric {
+      font-size: 0.88rem; font-weight: 800; padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .scene-metric.before { color: var(--coral); }
+    .scene-metric.after { color: var(--lime); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 5px 10px; border-radius: 8px;
+    }
     .b-cyan { background: rgba(0, 229, 255, 0.15); color: var(--cyan); }
     .b-lime { background: rgba(163, 255, 18, 0.15); color: var(--lime); }
     .b-amber { background: rgba(255, 184, 0, 0.15); color: var(--amber); }
-    .card h2 { font-size: 1.18rem; line-height: 1.25; }
+    .b-coral { background: rgba(255, 77, 109, 0.16); color: var(--coral); }
+    .speed { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .card h3 { font-size: 1.2rem; line-height: 1.25; }
     .card p { color: var(--muted); font-size: 0.94rem; }
     .roi {
-      margin-top: auto; padding-top: 10px;
+      margin-top: auto; padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.86rem; font-weight: 700; color: var(--lime);
+      font-size: 0.88rem; font-weight: 800; color: var(--lime);
     }
-    .contact {
+    .calc-box {
+      margin-top: 26px;
+      background: linear-gradient(145deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 22px; padding: 20px;
+    }
+    .calc-box h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .calc-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .controls { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; }
+    .ctrl label {
+      display: flex; justify-content: space-between;
+      font-size: 0.88rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .ctrl span { color: var(--cyan); }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .result-bar {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .result-val { font-size: 1.55rem; font-weight: 900; color: var(--lime); }
+    .result-sub { font-size: 0.86rem; color: var(--muted); }
+    .offer {
+      margin-top: 24px;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px 20px; margin-bottom: 20px;
+      border-radius: 22px; padding: 22px 18px;
     }
-    .contact h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .contact p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
-    .row { display: flex; flex-direction: column; gap: 10px; }
-    @media (min-width: 640px) { .row { flex-direction: row; } }
-    input {
-      flex: 1; min-height: 46px; padding: 0 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 0.95rem;
+    .offer h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .offer p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    input[type="email"], input[type="text"] {
+      min-height: 48px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 0.95rem; width: 100%;
     }
-    .status { margin-top: 10px; font-size: 0.88rem; color: var(--cyan); min-height: 1.2em; }
-    footer {
-      text-align: center; color: var(--muted); font-size: 0.82rem; padding: 12px 0 24px;
+    .status { margin-top: 10px; font-size: 0.88rem; color: var(--lime); min-height: 1.2em; }
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: flex; gap: 10px; padding: 10px 14px;
+      background: rgba(5, 8, 17, 0.92); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+    .mobile-bar .btn { flex: 1; min-height: 44px; font-size: 0.9rem; }
+    @media (min-width: 680px) {
+      body { padding: 20px 24px 48px; }
+      .hero { padding: 36px 32px; }
+      .actions { flex-direction: row; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .mode-switch { width: auto; min-width: 360px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .controls { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { flex-direction: row; }
+      .mobile-bar { display: none; }
     }
   </style>
 </head>
@@ -124,91 +254,467 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <img src="./favicon.png" alt="Logo" />
+        <img src="./favicon.png" alt="VRACHTFLOW" />
         <span>VRACHTFLOW</span>
       </div>
-      <div class="tag">NL LOGISTICS // 2026–2027</div>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="nl">NL</button>
+        </div>
+        <a class="header-cta" href="#request" data-i18n="navAudit">Get Free Audit</a>
+      </div>
     </header>
 
     <section class="hero">
-      <div class="pill">Fast ROI for Dutch Freight &amp; Warehouses</div>
-      <h1>Stop Losing Loads to <span>Slow Quotes &amp; Manual Work</span></h1>
-      <p>
-        We build practical software tools for Dutch transport, freight brokers, and warehouses
-        that cut quoting time, stop status calls, and catch invoice errors before money leaks.
+      <div class="pill" data-i18n="pill">NETHERLANDS FREIGHT &amp; WAREHOUSES &bull; 2026–2027</div>
+      <h1 data-i18n-html="heroTitle">Turn Slow Dispatch &amp; Paperwork Into <span class="grad">Faster Margin</span></h1>
+      <p data-i18n="heroSub">
+        Built for Dutch transport operators, freight forwarders, and warehouses losing time and
+        profit to slow quotes, repetitive tracking calls, and billing mistakes.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="#solutions">See High-ROI Tools</a>
-        <a class="btn btn-secondary" href="#request">Request a Quick Audit</a>
+        <a class="btn btn-primary" href="#calculator" data-i18n="heroBtn1">Estimate Your Time &amp; Cost Saved</a>
+        <a class="btn btn-amber" href="#scenarios" data-i18n="heroBtn2">Compare Before vs. After</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">&lt; 60 sec</div>
+          <div class="stat-lbl" data-i18n="stat1">First quote draft from incoming load email</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-i18n="stat2Num">Fewer Calls</div>
+          <div class="stat-lbl" data-i18n="stat2">Self-serve status links cut dispatch interruptions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-i18n="stat3Num">ROI First</div>
+          <div class="stat-lbl" data-i18n="stat3">Focused on saved hours, won loads &amp; fewer leaks</div>
+        </div>
       </div>
     </section>
 
-    <section id="solutions" class="grid">
+    <div class="section-head" id="scenarios">
+      <span data-i18n="sceneEyebrow">Live Operations Reality Check</span>
+      <h2 data-i18n="sceneHeading">See the Difference on Real Dutch Freight Moments</h2>
+    </div>
+
+    <section class="scenario-box">
+      <div class="scenario-top">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active-before" id="btnBefore" data-i18n="modeBefore">Today (Manual Chaos)</button>
+          <button type="button" class="mode-btn" id="btnAfter" data-i18n="modeAfter">With Vrachtflow</button>
+        </div>
+        <div class="scene-tabs">
+          <button type="button" class="scene-tab active" data-scene="0" data-i18n="tab0">Urgent Rotterdam / Schiphol Quote</button>
+          <button type="button" class="scene-tab" data-scene="1" data-i18n="tab1">Delayed Truck Inquiry</button>
+          <button type="button" class="scene-tab" data-scene="2" data-i18n="tab2">Mismatched Carrier Invoice</button>
+        </div>
+      </div>
+      <div class="scene-panel">
+        <span class="scene-badge before" id="sceneBadge">BEFORE &bull; MANUAL</span>
+        <h3 id="sceneTitle"></h3>
+        <p id="sceneDesc"></p>
+        <div class="scene-metric before" id="sceneMetric"></div>
+      </div>
+    </section>
+
+    <div class="section-head" id="solutions">
+      <span data-i18n="solEyebrow">High-ROI Core Systems</span>
+      <h2 data-i18n="solHeading">Tools Built to Pay Back Fast</h2>
+    </div>
+
+    <section class="grid">
       <article class="card">
-        <span class="badge b-cyan">Speed</span>
-        <h2>Instant Quote &amp; Route Helper</h2>
-        <p>
-          Reads incoming load requests from email or web forms, checks basic distance and rate rules,
-          and prepares a clean quote draft in seconds so your team answers first.
+        <div class="top-row">
+          <span class="badge b-cyan" data-i18n="c1Badge">Revenue Speed</span>
+          <span class="speed" data-i18n="c1Tag">Quote Automation</span>
+        </div>
+        <h3 data-i18n="c1Title">Instant Quote &amp; Route Helper</h3>
+        <p data-i18n="c1Desc">
+          Reads incoming load requests from email or web forms, checks distance and rate rules,
+          and drafts a clean quote in seconds so you reply before competitors.
         </p>
-        <div class="roi">Payback: Win more quotes before competitors reply</div>
+        <div class="roi" data-i18n="c1Roi">ROI: Faster replies win higher-margin loads</div>
       </article>
 
       <article class="card">
-        <span class="badge b-lime">Time Saver</span>
-        <h2>Live Shipment Status Link</h2>
-        <p>
-          Gives each client one simple link to check delivery progress and get automatic delay alerts,
-          cutting repetitive "where is my truck?" calls and emails to dispatch.
+        <div class="top-row">
+          <span class="badge b-lime" data-i18n="c2Badge">Dispatch Relief</span>
+          <span class="speed" data-i18n="c2Tag">Client Portal</span>
+        </div>
+        <h3 data-i18n="c2Title">Live Shipment Status Link</h3>
+        <p data-i18n="c2Desc">
+          Gives each shipper one simple tracking link with automatic delay alerts so your team
+          stops answering "where is my truck?" calls all day.
         </p>
-        <div class="roi">Payback: Frees dispatchers for higher-value loads</div>
+        <div class="roi" data-i18n="c2Roi">ROI: Frees dispatchers to manage more freight</div>
       </article>
 
       <article class="card">
-        <span class="badge b-amber">Error Catcher</span>
-        <h2>Smart Delivery &amp; Invoice Checker</h2>
-        <p>
-          Reads delivery slips, customs sheets, and carrier bills automatically, flags price or weight
-          mismatches, and sends clean numbers straight to your accounting sheet.
+        <div class="top-row">
+          <span class="badge b-amber" data-i18n="c3Badge">Margin Protection</span>
+          <span class="speed" data-i18n="c3Tag">Doc &amp; Bill Check</span>
+        </div>
+        <h3 data-i18n="c3Title">Smart Delivery &amp; Invoice Checker</h3>
+        <p data-i18n="c3Desc">
+          Reads delivery slips, customs sheets, and carrier invoices automatically, flags weight or
+          rate mismatches, and pushes clean rows to your ledger.
         </p>
-        <div class="roi">Payback: Stops overpayments and billing leaks</div>
+        <div class="roi" data-i18n="c3Roi">ROI: Catches billing errors before money leaves</div>
       </article>
 
       <article class="card">
-        <span class="badge b-cyan">No Copy-Paste</span>
-        <h2>Order-to-Warehouse Data Bridge</h2>
-        <p>
-          Connects your order forms, spreadsheets, and warehouse list automatically so staff never type
-          the same shipment details twice across different screens.
+        <div class="top-row">
+          <span class="badge b-coral" data-i18n="c4Badge">Zero Re-Entry</span>
+          <span class="speed" data-i18n="c4Tag">Workflow Sync</span>
+        </div>
+        <h3 data-i18n="c4Title">Order-to-Warehouse Data Bridge</h3>
+        <p data-i18n="c4Desc">
+          Syncs order forms, spreadsheets, and warehouse lists automatically so staff never type
+          the same shipment details twice across screens.
         </p>
-        <div class="roi">Payback: Fewer typos and faster warehouse handoffs</div>
+        <div class="roi" data-i18n="c4Roi">ROI: Cuts picking mistakes and admin rework</div>
       </article>
     </section>
 
-    <section id="request" class="contact">
-      <h3>Want to See Where Your Team Loses Hours?</h3>
-      <p>Leave your work email and what slows your team down most. We reply with one practical idea.</p>
-      <form class="row" id="leadForm">
-        <input type="email" id="emailInput" placeholder="name@company.nl" required />
-        <input type="text" id="bottleneckInput" placeholder="e.g. slow quotes, invoice checks" required />
-        <button type="submit" class="btn btn-primary">Send Note</button>
+    <section class="calc-box" id="calculator">
+      <h3 data-i18n="calcTitle">Quick Monthly Waste Estimator</h3>
+      <p data-i18n="calcSub">Move the sliders to see how much staff time and money manual handling costs your team.</p>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="hoursRange"><span data-i18n="calcHoursLbl">Admin &amp; dispatch hours wasted / week</span> <span id="hoursVal">15 hrs</span></label>
+          <input id="hoursRange" type="range" min="5" max="80" step="5" value="15" />
+        </div>
+        <div class="ctrl">
+          <label for="rateRange"><span data-i18n="calcRateLbl">Blended hourly staff cost</span> <span id="rateVal">&euro;35/hr</span></label>
+          <input id="rateRange" type="range" min="20" max="90" step="5" value="35" />
+        </div>
+      </div>
+      <div class="result-bar">
+        <div class="result-val" id="monthlyCost">&euro;2,275 / month in manual labor</div>
+        <div class="result-sub" id="yearlyCost">About &euro;27,300/year before missed quotes or billing leaks.</div>
+      </div>
+    </section>
+
+    <section class="offer" id="request">
+      <h3 data-i18n="offerTitle">Start With One Bottleneck — Not a Bloated Project</h3>
+      <p data-i18n="offerSub">Tell us where your team loses time. We map one high-ROI fix you can test fast.</p>
+      <form class="form-grid" id="leadForm">
+        <input type="email" id="emailInput" placeholder="ops@company.nl" required />
+        <input type="text" id="bottleneckInput" placeholder="Biggest bottleneck (e.g. quotes, tracking, invoices)" required />
+        <button type="submit" class="btn btn-primary" data-i18n="offerBtn">Request Bottleneck Map</button>
       </form>
       <div class="status" id="statusMsg"></div>
     </section>
+  </div>
 
-    <footer>Built for fast mobile loading &bull; Netherlands Freight &amp; Warehouse Tech</footer>
+  <div class="mobile-bar">
+    <a class="btn btn-amber" href="#calculator" data-i18n="mobCalc">ROI Calc</a>
+    <a class="btn btn-primary" href="#request" data-i18n="mobAudit">Get Audit</a>
   </div>
 
   <script>
+    let currentLang = "en";
+    let currentMode = "before";
+    let currentScene = 0;
+
+    const copy = {
+      en: {
+        navAudit: "Get Free Audit",
+        pill: "NETHERLANDS FREIGHT & WAREHOUSES • 2026–2027",
+        heroTitle: 'Turn Slow Dispatch &amp; Paperwork Into <span class="grad">Faster Margin</span>',
+        heroSub: "Built for Dutch transport operators, freight forwarders, and warehouses losing time and profit to slow quotes, repetitive tracking calls, and billing mistakes.",
+        heroBtn1: "Estimate Your Time & Cost Saved",
+        heroBtn2: "Compare Before vs. After",
+        stat1: "First quote draft from incoming load email",
+        stat2Num: "Fewer Calls",
+        stat2: "Self-serve status links cut dispatch interruptions",
+        stat3Num: "ROI First",
+        stat3: "Focused on saved hours, won loads & fewer leaks",
+        sceneEyebrow: "Live Operations Reality Check",
+        sceneHeading: "See the Difference on Real Dutch Freight Moments",
+        modeBefore: "Today (Manual Chaos)",
+        modeAfter: "With Vrachtflow",
+        tab0: "Urgent Rotterdam / Schiphol Quote",
+        tab1: "Delayed Truck Inquiry",
+        tab2: "Mismatched Carrier Invoice",
+        solEyebrow: "High-ROI Core Systems",
+        solHeading: "Tools Built to Pay Back Fast",
+        c1Badge: "Revenue Speed",
+        c1Tag: "Quote Automation",
+        c1Title: "Instant Quote & Route Helper",
+        c1Desc: "Reads incoming load requests from email or web forms, checks distance and rate rules, and drafts a clean quote in seconds so you reply before competitors.",
+        c1Roi: "ROI: Faster replies win higher-margin loads",
+        c2Badge: "Dispatch Relief",
+        c2Tag: "Client Portal",
+        c2Title: "Live Shipment Status Link",
+        c2Desc: 'Gives each shipper one simple tracking link with automatic delay alerts so your team stops answering "where is my truck?" calls all day.',
+        c2Roi: "ROI: Frees dispatchers to manage more freight",
+        c3Badge: "Margin Protection",
+        c3Tag: "Doc & Bill Check",
+        c3Title: "Smart Delivery & Invoice Checker",
+        c3Desc: "Reads delivery slips, customs sheets, and carrier invoices automatically, flags weight or rate mismatches, and pushes clean rows to your ledger.",
+        c3Roi: "ROI: Catches billing errors before money leaves",
+        c4Badge: "Zero Re-Entry",
+        c4Tag: "Workflow Sync",
+        c4Title: "Order-to-Warehouse Data Bridge",
+        c4Desc: "Syncs order forms, spreadsheets, and warehouse lists automatically so staff never type the same shipment details twice across screens.",
+        c4Roi: "ROI: Cuts picking mistakes and admin rework",
+        calcTitle: "Quick Monthly Waste Estimator",
+        calcSub: "Move the sliders to see how much staff time and money manual handling costs your team.",
+        calcHoursLbl: "Admin & dispatch hours wasted / week",
+        calcRateLbl: "Blended hourly staff cost",
+        offerTitle: "Start With One Bottleneck — Not a Bloated Project",
+        offerSub: "Tell us where your team loses time. We map one high-ROI fix you can test fast.",
+        offerBtn: "Request Bottleneck Map",
+        placeholderBottleneck: "Biggest bottleneck (e.g. quotes, tracking, invoices)",
+        mobCalc: "ROI Calc",
+        mobAudit: "Get Audit",
+        hrsUnit: " hrs",
+        hrUnit: "/hr",
+        monthlySuffix: " / month in manual labor",
+        yearlyTpl: (y) => `About €${y}/year before missed quotes or billing leaks.`,
+        savedTpl: (email, issue) => `Saved locally: ${email} — bottleneck: ${issue}.`,
+        scenes: [
+          {
+            before: {
+              badge: "BEFORE • 38 MIN DELAY",
+              title: "Planner digs through emails & rate sheets while shipper calls a competitor",
+              desc: "An urgent Rotterdam container or Schiphol air-freight request sits unread during peak dispatch. By the time someone calculates surcharges and replies, the load is gone.",
+              metric: "Result: Lost margin & stressed dispatchers"
+            },
+            after: {
+              badge: "WITH VRACHTFLOW • 45 SECONDS",
+              title: "Email parsed, lane rate calculated & branded quote ready to send",
+              desc: "Vrachtflow extracts pickup/drop-off postcodes, pallet count, and fuel rules automatically, preparing a ready-to-approve quote before competitors open the email.",
+              metric: "Result: First-mover reply wins higher-margin spot freight"
+            }
+          },
+          {
+            before: {
+              badge: "BEFORE • 12 INTERRUPTIONS / DAY",
+              title: "Client calls asking where the truck is on the A15 — planner stops everything",
+              desc: "Dispatchers put route planning on hold to phone drivers, check spreadsheets, and email manual ETA updates back and forth.",
+              metric: "Result: 2+ hours lost daily on repetitive status checks"
+            },
+            after: {
+              badge: "WITH VRACHTFLOW • ZERO CALLS NEEDED",
+              title: "Shipper opens live tracking link & receives automatic ETA delay alert",
+              desc: "Every booking gets a clean status page with milestone updates and proactive delay notifications—keeping clients calm without touching your phone.",
+              metric: "Result: Dispatchers stay focused on active fleet exceptions"
+            }
+          },
+          {
+            before: {
+              badge: "BEFORE • HIDDEN MARGIN LEAK",
+              title: "Extra waiting hours & wrong weight surcharge slip past busy admin",
+              desc: "Carrier invoices and signed CMR slips get approved manually at month-end under time pressure, letting overcharges pass unnoticed.",
+              metric: "Result: 2%–5% quiet profit leakage on transport spend"
+            },
+            after: {
+              badge: "WITH VRACHTFLOW • INSTANT FLAG",
+              title: "CMR, agreed rate & invoice matched automatically before payout",
+              desc: "Any discrepancy in pallets, waiting time, or diesel surcharge is highlighted immediately with line-item proof.",
+              metric: "Result: Every euro verified before approval"
+            }
+          }
+        ]
+      },
+      nl: {
+        navAudit: "Gratis Scan",
+        pill: "NEDERLANDSE LOGISTIEK & WAREHOUSES • 2026–2027",
+        heroTitle: 'Zet Trage Planning &amp; Papierwerk Om in <span class="grad">Meer Marge</span>',
+        heroSub: "Gebouwd voor Nederlandse transporteurs, expediteurs en warehouses die tijd en winst verliezen door trage offertes, eindeloze belletjes en factuurfouten.",
+        heroBtn1: "Bereken Je Besparing",
+        heroBtn2: "Vergelijk Voor vs. Na",
+        stat1: "Eerste offerteconcept uit inkomende aanvraag",
+        stat2Num: "Minder Belletjes",
+        stat2: "Zelfservice track-links ontlasten de planning",
+        stat3Num: "Direct Rendement",
+        stat3: "Focus op bespaarde uren, gewonnen ritten & minder lekken",
+        sceneEyebrow: "Praktijkcheck op de Vloer",
+        sceneHeading: "Zie het Verschil bij Herkenbare Logistieke Momenten",
+        modeBefore: "Vandaag (Handmatige Chaos)",
+        modeAfter: "Met Vrachtflow",
+        tab0: "Spoedofferte Rotterdam / Schiphol",
+        tab1: "Vraag over Vertraagde Rit",
+        tab2: "Afwijkende Vervoerdersfactuur",
+        solEyebrow: "Kernsystemen met Hoge ROI",
+        solHeading: "Oplossingen die Zich Snel Terugverdienen",
+        c1Badge: "Omzetsnelheid",
+        c1Tag: "Offerte-automatisering",
+        c1Title: "Directe Offerte- & Routehulp",
+        c1Desc: "Leest aanvragen uit e-mail of webformulieren, controleert afstand en tariefregels en zet binnen seconden een strakke offerte klaar.",
+        c1Roi: "ROI: Sneller reageren wint ritten met betere marge",
+        c2Badge: "Rust op Planning",
+        c2Tag: "Klantportaal",
+        c2Title: "Live Zending-statuslink",
+        c2Desc: 'Geeft elke opdrachtgever één overzichtelijke trackinglink met automatische vertragingsmeldingen, zodat niemand meer hoeft te bellen waar de vrachtwagen is.',
+        c2Roi: "ROI: Planners houden tijd over voor extra vracht",
+        c3Badge: "Margebescherming",
+        c3Tag: "Document & Factuurcheck",
+        c3Title: "Slimme CMR- & Factuurcontrole",
+        c3Desc: "Controleert vrachtbrieven, douanedocumenten en facturen automatisch, markeert afwijkingen in gewicht of tarief en zet schone regels klaar.",
+        c3Roi: "ROI: Onderschept factuurfouten vóór betaling",
+        c4Badge: "Geen Dubbel Werk",
+        c4Tag: "Workflow-koppeling",
+        c4Title: "Order-naar-Warehouse Databrug",
+        c4Desc: "Koppelt orderformulieren, spreadsheets en picklijsten automatisch zodat medewerkers zendinggegevens nooit meer dubbel overtypen.",
+        c4Roi: "ROI: Minder pickfouten en minder administratie",
+        calcTitle: "Snelle Maandelijkse Tijdlek-Calculator",
+        calcSub: "Verschuif de regelaars om te zien wat handmatig invoer- en uitzoekwerk jouw team kost.",
+        calcHoursLbl: "Verspilde admin- & planningsuren / week",
+        calcRateLbl: "Gemiddeld uurtarief medewerker",
+        offerTitle: "Start Met Eén Knelpunt — Geen Log Traject",
+        offerSub: "Vertel waar jullie team tijd verliest. Wij schetsen één gerichte oplossing die je snel kunt testen.",
+        offerBtn: "Vraag Knelpunt-Scan Aan",
+        placeholderBottleneck: "Grootste knelpunt (bijv. offertes, tracking, facturen)",
+        mobCalc: "ROI Calc",
+        mobAudit: "Gratis Scan",
+        hrsUnit: " uur",
+        hrUnit: "/uur",
+        monthlySuffix: " / maand aan handmatig werk",
+        yearlyTpl: (y) => `Ongeveer €${y}/jaar nog vóór gemiste offertes of factuurlekken.`,
+        savedTpl: (email, issue) => `Lokaal opgeslagen: ${email} — knelpunt: ${issue}.`,
+        scenes: [
+          {
+            before: {
+              badge: "VOOR • 38 MIN VERTRAGING",
+              title: "Planner zoekt door mails en tarieflijsten terwijl de klant al verder belt",
+              desc: "Een spoedaanvraag vanaf Rotterdam of Schiphol blijft liggen tijdens de ochtendspits. Tegen de tijd dat toeslagen zijn berekend, is de rit vergeven.",
+              metric: "Gevolg: Gemiste marge & onrust op de planning"
+            },
+            after: {
+              badge: "MET VRACHTFLOW • 45 SECONDEN",
+              title: "Mail uitgelezen, rittarief berekend & offerte direct klaar voor verzending",
+              desc: "Vrachtflow haalt postcodes, aantallen pallets en brandstofregels direct uit de aanvraag en zet een kant-en-klare offerte klaar.",
+              metric: "Gevolg: Als eerste reageren en betere spotritten binnenhalen"
+            }
+          },
+          {
+            before: {
+              badge: "VOOR • 12 ONDERBREKINGEN / DAG",
+              title: "Klant belt waar de wagen rijdt op de A15 — planner legt alles stil",
+              desc: "De planning moet chauffeurs bellen, lijsten checken en handmatig een nieuwe ETA terugmailen.",
+              metric: "Gevolg: Ruim 2 uur per dag kwijt aan statusvragen"
+            },
+            after: {
+              badge: "MET VRACHTFLOW • GEEN BELLETJES NODIG",
+              title: "Opdrachtgever opent live link & krijgt automatisch bericht bij vertraging",
+              desc: "Elke boeking krijgt een eigen statuspagina met automatische updates, zodat klanten rustig blijven zonder de planning te storen.",
+              metric: "Gevolg: Volledige focus op uitzonderingen en nieuwe ritten"
+            }
+          },
+          {
+            before: {
+              badge: "VOOR • VERBORGEN MARGELEK",
+              title: "Extra wachturen en verkeerde gewichten glippen door de maandafsluiting",
+              desc: "Onder tijdsdruk worden vervoerdersfacturen en getekende CMR's handmatig goedgekeurd, waardoor te hoge toeslagen ongemerkt worden betaald.",
+              metric: "Gevolg: 2%–5% stille winstlekkage op transportkosten"
+            },
+            after: {
+              badge: "MET VRACHTFLOW • DIRECTE SIGNALERING",
+              title: "CMR, afgesproken tarief & factuur automatisch vergeleken vóór betaling",
+              desc: "Elk verschil in pallets, wachttijd of dieseltoeslag wordt direct gemarkeerd met bewijs per regel.",
+              metric: "Gevolg: Elke euro gecontroleerd vóór goedkeuring"
+            }
+          }
+        ]
+      }
+    };
+
+    const hoursRange = document.getElementById("hoursRange");
+    const rateRange = document.getElementById("rateRange");
+    const hoursVal = document.getElementById("hoursVal");
+    const rateVal = document.getElementById("rateVal");
+    const monthlyCost = document.getElementById("monthlyCost");
+    const yearlyCost = document.getElementById("yearlyCost");
+
+    function updateCalc() {
+      const t = copy[currentLang];
+      const h = Number(hoursRange.value);
+      const r = Number(rateRange.value);
+      const monthly = h * r * 4.33;
+      const yearly = monthly * 12;
+      hoursVal.textContent = h + t.hrsUnit;
+      rateVal.textContent = "\u20AC" + r + t.hrUnit;
+      monthlyCost.textContent = "\u20AC" + Math.round(monthly).toLocaleString() + t.monthlySuffix;
+      yearlyCost.textContent = t.yearlyTpl(Math.round(yearly).toLocaleString());
+    }
+
+    function renderScenario() {
+      const data = copy[currentLang].scenes[currentScene][currentMode];
+      const badge = document.getElementById("sceneBadge");
+      const metric = document.getElementById("sceneMetric");
+      badge.textContent = data.badge;
+      badge.className = "scene-badge " + currentMode;
+      document.getElementById("sceneTitle").textContent = data.title;
+      document.getElementById("sceneDesc").textContent = data.desc;
+      metric.textContent = data.metric;
+      metric.className = "scene-metric " + currentMode;
+
+      document.getElementById("btnBefore").className = "mode-btn" + (currentMode === "before" ? " active-before" : "");
+      document.getElementById("btnAfter").className = "mode-btn" + (currentMode === "after" ? " active-after" : "");
+      document.querySelectorAll(".scene-tab").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentScene);
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = copy[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      document.getElementById("bottleneckInput").placeholder = t.placeholderBottleneck;
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      renderScenario();
+      updateCalc();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("btnBefore").addEventListener("click", () => {
+      currentMode = "before";
+      renderScenario();
+    });
+
+    document.getElementById("btnAfter").addEventListener("click", () => {
+      currentMode = "after";
+      renderScenario();
+    });
+
+    document.querySelectorAll(".scene-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentScene = Number(tab.dataset.scene);
+        renderScenario();
+      });
+    });
+
+    hoursRange.addEventListener("input", updateCalc);
+    rateRange.addEventListener("input", updateCalc);
+
     const form = document.getElementById("leadForm");
     const statusMsg = document.getElementById("statusMsg");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("emailInput").value.trim();
       const issue = document.getElementById("bottleneckInput").value.trim();
-      statusMsg.textContent = "Saved locally: " + email + " — focus: " + issue + ".";
+      statusMsg.textContent = copy[currentLang].savedTpl(email, issue);
       form.reset();
     });
+
+    applyLanguage("en");
   </script>
 </body>
 </html>
